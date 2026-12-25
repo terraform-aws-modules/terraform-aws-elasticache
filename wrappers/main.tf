@@ -7,6 +7,8 @@ module "wrapper" {
   at_rest_encryption_enabled                = try(each.value.at_rest_encryption_enabled, var.defaults.at_rest_encryption_enabled, true)
   auth_token                                = try(each.value.auth_token, var.defaults.auth_token, null)
   auth_token_update_strategy                = try(each.value.auth_token_update_strategy, var.defaults.auth_token_update_strategy, null)
+  auth_token_wo                             = try(each.value.auth_token_wo, var.defaults.auth_token_wo, null)
+  auth_token_wo_version                     = try(each.value.auth_token_wo_version, var.defaults.auth_token_wo_version, null)
   auto_minor_version_upgrade                = try(each.value.auto_minor_version_upgrade, var.defaults.auto_minor_version_upgrade, null)
   automatic_failover_enabled                = try(each.value.automatic_failover_enabled, var.defaults.automatic_failover_enabled, null)
   availability_zone                         = try(each.value.availability_zone, var.defaults.availability_zone, null)

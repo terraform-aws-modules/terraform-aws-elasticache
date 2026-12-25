@@ -22,6 +22,11 @@ locals {
 # ElastiCache Module
 ################################################################################
 
+ephemeral "random_password" "auth_token" {
+  length  = 32
+  special = false
+}
+
 module "elasticache" {
   source = "../../"
 
@@ -32,7 +37,8 @@ module "elasticache" {
   node_type      = "cache.t4g.small"
 
   transit_encryption_enabled = true
-  auth_token                 = "PickSomethingMoreSecure123!"
+  auth_token_wo              = ephemeral.random_password.auth_token.result
+  auth_token_wo_version      = 1
   maintenance_window         = "sun:05:00-sun:09:00"
   apply_immediately          = true
 
