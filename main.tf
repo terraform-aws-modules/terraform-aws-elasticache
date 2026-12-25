@@ -80,6 +80,8 @@ resource "aws_elasticache_replication_group" "this" {
   at_rest_encryption_enabled  = var.at_rest_encryption_enabled
   auth_token                  = var.auth_token
   auth_token_update_strategy  = var.auth_token_update_strategy
+  auth_token_wo               = var.auth_token_wo
+  auth_token_wo_version       = var.auth_token_wo_version
   auto_minor_version_upgrade  = var.auto_minor_version_upgrade
   automatic_failover_enabled  = var.multi_az_enabled || var.cluster_mode_enabled ? true : var.automatic_failover_enabled
   cluster_mode                = var.cluster_mode
@@ -158,6 +160,8 @@ resource "aws_elasticache_replication_group" "global" {
   at_rest_encryption_enabled  = var.create_secondary_global_replication_group ? null : var.at_rest_encryption_enabled
   auth_token                  = var.auth_token
   auth_token_update_strategy  = var.auth_token_update_strategy
+  auth_token_wo               = var.auth_token_wo
+  auth_token_wo_version       = var.auth_token_wo_version
   auto_minor_version_upgrade  = var.auto_minor_version_upgrade
   automatic_failover_enabled  = var.multi_az_enabled || var.cluster_mode_enabled ? true : var.automatic_failover_enabled
   cluster_mode                = var.cluster_mode

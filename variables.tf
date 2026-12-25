@@ -209,8 +209,22 @@ variable "auth_token" {
   default     = null
 }
 
+variable "auth_token_wo" {
+  description = "Write-only password used to access a password protected server. The value is not stored in state. Can be specified only if `transit_encryption_enabled = true`. Conflicts with `auth_token` and requires `auth_token_wo_version`"
+  type        = string
+  default     = null
+  sensitive   = true
+  ephemeral   = true
+}
+
+variable "auth_token_wo_version" {
+  description = "Used together with `auth_token_wo` to trigger an update. Increment this value when an update to `auth_token_wo` is required"
+  type        = number
+  default     = null
+}
+
 variable "auth_token_update_strategy" {
-  description = "Strategy to use when updating the `auth_token`. Valid values are `SET`, `ROTATE`, and `DELETE`. Defaults to `ROTATE`"
+  description = "Strategy to use when updating the `auth_token` or `auth_token_wo`. Valid values are `SET`, `ROTATE`, and `DELETE`. Defaults to `ROTATE`"
   type        = string
   default     = null
 }
